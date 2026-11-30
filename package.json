@@ -1,6 +1,6 @@
 {
   "name": "fairseat",
-  "version": "2.1.0",
+  "version": "2.1.1",
   "private": true,
   "description": "FairSeat – Sitzplan und Notenbuch für Lehrkräfte (Cordova, Android und iOS)",
   "scripts": {

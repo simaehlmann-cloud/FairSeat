@@ -2657,7 +2657,7 @@ const tTag = tag => (I18N[LANG].tags[tag] || tag);
 
 /* Version der App. validate.js gleicht sie mit config.xml und dem
    Cache-Namen in sw.js ab – wer anhebt, muss alle drei Stellen ändern. */
-const APP_VERSION = "2.1.0";
+const APP_VERSION = "2.1.1";
 
 Object.assign(I18N.de, {
   tkTitle:"Aufgaben & Notenschlüssel", tkSetup:"Punkte je Aufgabe und Notenschlüssel", tkSetupSub:"Für Klassenarbeiten: Punkte eintragen, die Note rechnet der Schlüssel aus",
@@ -16299,9 +16299,24 @@ if(!DB.onboarded) setTimeout(showWelcome, 250);
 /* „Neu in dieser Version“: einmal nach einem Update, nicht bei der Erstinstallation.
    Wer 2.0 schon genutzt hat, kennt den Schlüssel noch nicht – erkennbar an vorhandenen Klassen. */
 const WN_KEY = "fairseat.seenVer";
-const WHATS_NEW = { "2.1.0": ["wn21a", "wn21b", "wn21c", "wn21d"] };
+const WHATS_NEW = { "2.1.0": ["wn21a", "wn21b", "wn21c"], "2.1.1": ["wn21d"] };
+/* Versionen vergleichen: "2.1.1" > "2.1.0", "2.10.0" > "2.9.0" */
+function verCmp(a, b){
+  const x = String(a || "0").split(".").map(Number), y = String(b || "0").split(".").map(Number);
+  for(let i = 0; i < Math.max(x.length, y.length); i++){ const d = (x[i] || 0) - (y[i] || 0); if(d) return d < 0 ? -1 : 1; }
+  return 0;
+}
+/* Alle Neuigkeiten seit der zuletzt gesehenen Version (wer 2.0 hatte, sieht auch die von 2.1.0) */
+function whatsNewKeys(seen){
+  return Object.keys(WHATS_NEW)
+    .filter(v => verCmp(v, APP_VERSION) <= 0 && (!seen || verCmp(v, seen) > 0))
+    .sort(verCmp)
+    .reduce((all, v) => all.concat(WHATS_NEW[v]), []);
+}
 function showWhatsNew(){
-  const keys = WHATS_NEW[APP_VERSION]; if(!keys) return;
+  let keys = whatsNewKeys(Store.get(WN_KEY));
+  if(!keys.length) keys = WHATS_NEW[APP_VERSION] || [];   // von Hand geöffnet: Neues dieser Version
+  if(!keys.length) return;
   const sheet = sheetBase(t("wnTitle").replace("{v}", APP_VERSION));
   const ul = document.createElement("ul"); ul.className = "pro-list"; ul.id = "wn-list";
   keys.forEach(k => { const li = document.createElement("li"); li.textContent = t(k); ul.appendChild(li); });
@@ -16314,7 +16329,7 @@ function showWhatsNew(){
   const seen = Store.get(WN_KEY);
   if(seen === APP_VERSION) return;
   if(!DB.onboarded || (!seen && !DB.classes.length)){ Store.set(WN_KEY, APP_VERSION); return; }   // neu installiert
-  if(!WHATS_NEW[APP_VERSION]){ Store.set(WN_KEY, APP_VERSION); return; }
+  if(!whatsNewKeys(seen).length){ Store.set(WN_KEY, APP_VERSION); return; }
   setTimeout(() => {
     /* nicht über eine laufende Selbsteinschätzung, Zielscheibe oder ein offenes Fenster legen – dann beim nächsten Start */
     if(selfMode || targetRun || DB.selfLock || DB.targetLock || $("#modal").classList.contains("on")) return;

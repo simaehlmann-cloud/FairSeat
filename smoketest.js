@@ -5201,17 +5201,27 @@ test('Neu in dieser Version: nach Update einmal, nicht bei Erstinstallation', as
   app.w.localStorage.removeItem('fairseat.seenVer');           // so sieht ein Gerät aus, das 2.0 genutzt hat
   const app2 = await app.neustart();
   await pause(900);
-  erwarte(!!app2.$('#wn-list') && app2.$$('#wn-list li').length === 4 && /Neu in FairSeat 2\.1\.0/.test(app2.$('#sheet').textContent), 'Neuigkeiten nach dem Update fehlen');
+  erwarte(!!app2.$('#wn-list') && app2.$$('#wn-list li').length === 4 && /Neu in FairSeat 2\.1\.1/.test(app2.$('#sheet').textContent), 'Neuigkeiten nach dem Update fehlen');
   app2.klick('#wn-ok');
-  erwarte(app2.w.localStorage.getItem('fairseat.seenVer') === '2.1.0', 'Gesehen nicht gemerkt');
+  erwarte(app2.w.localStorage.getItem('fairseat.seenVer') === '2.1.1', 'Gesehen nicht gemerkt');
   const app3 = await app2.neustart();
   await pause(900);
   erwarte(!app3.$('#wn-list'), 'Neuigkeiten erneut gezeigt');
 });
 
+test('Neu in dieser Version: von 2.1.0 nur das Neue', async app => {
+  klasseMitNamen(app, '7a');
+  app.E('closeModal(); flushSave()');
+  app.w.localStorage.setItem('fairseat.seenVer', '2.1.0');
+  const app2 = await app.neustart();
+  await pause(900);
+  erwarte(!!app2.$('#wn-list') && app2.$$('#wn-list li').length === 1, 'Nach 2.1.0 falsche Zahl an Neuigkeiten');
+  erwarte(app2.w.verCmp('2.10.0', '2.9.0') > 0 && app2.w.verCmp('2.1.0', '2.1.1') < 0 && app2.w.verCmp('2.1', '2.1.0') === 0, 'Versionsvergleich falsch');
+});
+
 test('Neu in dieser Version: Erstinstallation und laufende Selbsteinschätzung', async app => {
   await pause(900);
-  erwarte(!app.$('#wn-list') && app.w.localStorage.getItem('fairseat.seenVer') === '2.1.0', 'Neuigkeiten bei Erstinstallation');
+  erwarte(!app.$('#wn-list') && app.w.localStorage.getItem('fairseat.seenVer') === '2.1.1', 'Neuigkeiten bei Erstinstallation');
   app.E('showWhatsNew()');
   erwarte(!!app.$('#wn-list'), 'Blatt lässt sich nicht öffnen');
 });
