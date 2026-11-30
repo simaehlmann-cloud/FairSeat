@@ -37,7 +37,12 @@ jobs:
     # Festgepinnt, nicht macos-latest: GitHub schiebt "latest" ohne Vorwarnung
     # auf eine neue Xcode-Fassung weiter. Ein Build, der gestern lief, faellt
     # dann heute durch, ohne dass sich am Repo etwas geaendert hat.
-    runs-on: macos-26
+    # Seit Xcode 27 fuehrt GitHub eigene Abbilder je Xcode-Hauptversion
+    # (Label "xcode-27", macOS 27, nur Apple Silicon). Das Abbild macos-26
+    # bekommt kein fertiges Xcode 27 – deshalb hier das Xcode-Label.
+    # Rueckweg, falls der Bau mit Xcode 27 bricht: runs-on: macos-26 und
+    # XCODE_WANT="26" (nur bis April 2027 hochladbar).
+    runs-on: xcode-27
 
     env:
       APP_ID: de.fairseat.app
@@ -62,10 +67,9 @@ jobs:
           set -e
           ls /Applications | grep -i '^Xcode' || true
           # Ab April 2027 verlangt Apple das iOS-27-SDK, also Xcode 27 (ITMS-90725).
-          # Bevorzugt wird die neueste fertige Xcode-27-Fassung, sonst Xcode 26.
-          # Beta-Fassungen werden nie gewaehlt – damit gebaute Apps nimmt Apple nicht an.
-          # Bricht der Bau mit Xcode 27, voruebergehend XCODE_WANT="26" setzen.
-          XCODE_WANT="27 26"
+          # Gewaehlt wird die neueste fertige Xcode-27-Fassung des Abbilds.
+          # Beta- und RC-Fassungen werden nie gewaehlt – damit gebaute Apps nimmt Apple nicht an.
+          XCODE_WANT="27"
           APP=""
           for M in $XCODE_WANT; do
             APP=$(ls -d /Applications/Xcode_${M}*.app 2>/dev/null | grep -viE 'beta|release_candidate' | sort -V | tail -1 || true)
@@ -74,6 +78,10 @@ jobs:
           [ -n "$APP" ] || { echo "Kein passendes Xcode (${XCODE_WANT}) auf diesem Laeufer gefunden."; exit 1; }
           sudo xcode-select -switch "$APP"
           xcodebuild -version
+          # Kontrolle: Ohne iOS-27-SDK lieber hier abbrechen als nach dem Upload.
+          SDK=$(xcrun --sdk iphoneos --show-sdk-version)
+          echo "iOS-SDK: $SDK"
+          case "$SDK" in 27*|28*) ;; *) echo "::error::iOS-SDK $SDK statt 27 – falsches Xcode gewaehlt."; exit 1;; esac
 
       - name: Icons und Startbild erzeugen
         run: |
