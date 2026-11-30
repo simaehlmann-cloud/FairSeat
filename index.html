@@ -2304,8 +2304,8 @@ Object.assign(I18N.de, {
   transferNoCrypto:"Dieses Gerät kann keine verschlüsselte Übertragungsdatei erstellen",
   privSchoolTitle:"Kurz zum Datenschutz",
   privSchool1:"Alle Namen bleiben auf diesem Gerät. FairSeat hat keinen Server und kein Konto; Dateien verlassen das Gerät nur, wenn du sie selbst teilst.",
-  privSchool2:"Für Schülerdaten auf privaten Geräten brauchen Lehrkräfte in vielen Bundesländern eine schriftliche Genehmigung der Schulleitung, in Niedersachsen zum Beispiel nach dem Erlass zur Datenverarbeitung auf privaten IT-Systemen von Lehrkräften. Bitte kläre das vor dem Eintragen echter Namen.",
-  privSchool3:"Üblich sind dabei: Gerätesperre mit PIN oder Code, verschlüsselte Sicherungen (beim Sichern ein Passwort wählen), Vornamen oder Kürzel statt voller Namen und das Löschen alter Klassen zum Schuljahresende. Keine Gesundheitsdaten oder Diagnosen eintragen.",
+  privSchool2:"Ob du echte Schülerdaten in FairSeat eintragen darfst, regeln dein Bundesland und deine Schule – die App kann das nicht für dich entscheiden. Für private Geräte ist meist eine schriftliche Genehmigung der Schulleitung nötig. In Niedersachsen dürfen auf privaten Smartphones und Tablets laut Erlass gar keine Schülerdaten gespeichert werden, auch nicht mit Genehmigung. Auch auf einem Dienstgerät ist die Nutzung nicht automatisch erlaubt – dort können Land, Schulträger oder Schule eigene Vorgaben machen. Bitte kläre das vor dem Eintragen echter Namen. Für eine zulässige Nutzung bist du selbst verantwortlich.",
+  privSchool3:"Ist die Nutzung erlaubt, gilt meist: Gerätesperre mit PIN oder Code, verschlüsselte Sicherungen (beim Sichern ein Passwort wählen), Vornamen oder Kürzel statt voller Namen und das Löschen alter Klassen zum Schuljahresende. Keine Gesundheitsdaten oder Diagnosen eintragen.",
   privSchoolOk:"Verstanden",
 });
 Object.assign(I18N.en, {
@@ -2325,8 +2325,8 @@ Object.assign(I18N.en, {
   transferNoCrypto:"This device cannot create an encrypted transfer file",
   privSchoolTitle:"A quick word on privacy",
   privSchool1:"Every name stays on this device. FairSeat has no server and no account; files only leave the device when you share them yourself.",
-  privSchool2:"In many places, teachers need written approval from their head teacher to keep pupils' data on a private device (in Lower Saxony, Germany, for example, under the ministry's decree on private IT systems). Please check this before entering real names.",
-  privSchool3:"Usual conditions: a device lock with PIN or passcode, encrypted backups (choose a password when saving), first names or initials instead of full names, and deleting old classes at the end of the school year. Do not enter health data or diagnoses.",
+  privSchool2:"Whether you may enter real pupils' data in FairSeat depends on the rules of your region and your school – the app cannot decide this for you. On private devices, written approval from the head teacher is often required. In Lower Saxony, Germany, the ministry's decree does not allow pupils' data to be stored on private smartphones and tablets at all, not even with approval. On a school-issued device, too, use is not automatically allowed – the state, the school authority or the school may set their own rules there. Please check this before entering real names. You are responsible for making sure your use is permitted.",
+  privSchool3:"If use is allowed, the usual conditions are: a device lock with PIN or passcode, encrypted backups (choose a password when saving), first names or initials instead of full names, and deleting old classes at the end of the school year. Do not enter health data or diagnoses.",
   privSchoolOk:"Got it",
 });
 I18N.de.info.push({ h:"Stundenplan und Bewertungen",
@@ -2336,9 +2336,9 @@ I18N.en.info.push({ h:"Timetable and assessments",
   p:["The start page has two more tiles. In the timetable you enter subject, class and room; set times, breaks and A/B weeks with the clock and colours per subject with the tag. The start page then shows the current period – one tap opens the matching seating plan.",
      "Under Assessments you create assessments per class and subject (grades, points or smileys), enter them in the list or right on the seating plan (tap seats, pick a value on the keypad) and see averages, distributions and trends. On the seating plan, tap a name and choose “Mark” – in lesson mode the keypad appears as soon as you tap. Whether grades, points or smileys are used is set in the settings. With “Self-assessment” in the lesson bar, pupils rate themselves at the end of the lesson: purple seating plan, tap your name, pick a smiley. To end, hold ✕ for two seconds. Both can be hidden in the settings."] });
 I18N.de.info.forEach(sec => { if(sec.h === "Datenschutz") sec.p.splice(1, 0,
-  "Für Lehrkräfte: Wer Schülerdaten auf einem privaten Gerät verarbeitet, braucht dafür in vielen Bundesländern eine schriftliche Genehmigung der Schulleitung (in Niedersachsen z. B. nach dem Erlass zu privaten IT-Systemen von Lehrkräften). Kläre das bitte vor der Nutzung mit echten Namen. Sichere das Gerät mit PIN oder Code, schütze Sicherungen mit einem Passwort und lösche Klassen, die du nicht mehr brauchst. In den Einstellungen kannst du Bewertungen und Beobachtungen zusätzlich mit Face ID, Fingerabdruck oder Geräte-PIN sperren."); });
+  "Für Lehrkräfte: Ob du Schülerdaten mit FairSeat verarbeiten darfst, regeln dein Bundesland und deine Schule. Für private Geräte ist meist eine schriftliche Genehmigung der Schulleitung nötig; in Niedersachsen ist das Speichern auf privaten Smartphones und Tablets nach dem Erlass zu privaten IT-Systemen von Lehrkräften gar nicht zulässig. Auch auf einem Dienstgerät ist die Nutzung nicht automatisch erlaubt; dort können Land, Schulträger oder Schule eigene Vorgaben machen. Kläre das bitte vor der Nutzung mit echten Namen. Für eine zulässige Nutzung bist du selbst verantwortlich. Sichere das Gerät mit PIN oder Code, schütze Sicherungen mit einem Passwort und lösche Klassen, die du nicht mehr brauchst. In den Einstellungen kannst du Bewertungen und Beobachtungen zusätzlich mit Face ID, Fingerabdruck oder Geräte-PIN sperren."); });
 I18N.en.info.forEach(sec => { if(sec.h === "Privacy") sec.p.splice(1, 0,
-  "For teachers: processing pupils' data on a private device often needs written approval from the head teacher (in Lower Saxony, Germany, for example, under the ministry's decree on teachers' private IT systems). Please check this before using real names. Lock the device with a PIN or passcode, protect backups with a password and delete classes you no longer need. In the settings you can additionally lock assessments and observations with Face ID, fingerprint or the device PIN."); });
+  "For teachers: whether you may process pupils' data with FairSeat depends on the rules of your region and your school. Private devices often need written approval from the head teacher; in Lower Saxony, Germany, the decree on teachers' private IT systems does not allow storing such data on private smartphones and tablets at all. On a school-issued device, too, use is not automatically allowed; the state, the school authority or the school may set their own rules there. Please check this before using real names. You are responsible for making sure your use is permitted. Lock the device with a PIN or passcode, protect backups with a password and delete classes you no longer need. In the settings you can additionally lock assessments and observations with Face ID, fingerprint or the device PIN."); });
 Object.assign(I18N.de, {
   tileTT:"Stundenplan", tileTTSub:"Fächer, Klassen, Räume – mit Sitzplan verknüpft",
   tileGrades:"Bewertungen", tileGradesSub:"Noten, Klassenarbeiten mit Notenschlüssel, Übersicht",
@@ -2363,7 +2363,7 @@ Object.assign(I18N.de, {
   setGradesSub:"Kachel auf der Startseite und Bewerten im Unterrichtsmodus",
   gMissing:"fehlt", gPrivTitle:"Bewertungen und Datenschutz",
   gPriv1:"Noten sind Leistungsdaten deiner Schülerinnen und Schüler. Sie bleiben auf diesem Gerät – FairSeat selbst überträgt nichts. Das Gerät verlassen sie nur in Sicherungen oder Exporten, die du selbst teilst.",
-  gPriv2:"Ob du Noten auf einem privaten Gerät führen darfst, regelt deine Genehmigung der Schulleitung (in Niedersachsen nach dem Erlass zu privaten IT-Systemen von Lehrkräften). Bitte prüfe das vorher.",
+  gPriv2:"Ob du Noten in FairSeat führen darfst, regeln dein Bundesland und deine Schule. In Niedersachsen ist das auf privaten Smartphones und Tablets nicht zulässig, auch nicht mit Genehmigung. Auch auf einem Dienstgerät ist es nicht automatisch erlaubt. Bitte kläre das vorher mit deiner Schulleitung. Für eine zulässige Nutzung bist du selbst verantwortlich.",
   gPriv3:"Sichere das Gerät mit PIN oder Code, speichere Sicherungen mit Passwort und lösche Bewertungen, sobald du sie nicht mehr brauchst. Bewertungen erscheinen nie auf Sitzplänen, im Vollbild oder in der Vertretungsmappe.",
   gNoSubject:"Wähle oben ein Fach oder lege eines an. Fächer aus dem Stundenplan erscheinen hier automatisch.",
   gWeight:"Gewichtung", gWeightSub:"schriftlich {a} % · mündlich & sonstige {b} %",
@@ -2405,7 +2405,7 @@ Object.assign(I18N.en, {
   setGradesSub:"Tile on the start page and quick marks in lesson mode",
   gMissing:"absent", gPrivTitle:"Assessments and privacy",
   gPriv1:"Grades are performance data about your pupils. They stay on this device – FairSeat itself sends nothing anywhere. They only leave it in backups or exports you share yourself.",
-  gPriv2:"Whether you may keep grades on a private device depends on your head teacher's approval (in Lower Saxony, Germany, under the decree on teachers' private IT systems). Please check this first.",
+  gPriv2:"Whether you may keep grades in FairSeat depends on the rules of your region and your school. In Lower Saxony, Germany, this is not allowed on private smartphones and tablets, not even with approval. On a school-issued device, too, it is not automatically allowed. Please check with your head teacher first. You are responsible for making sure your use is permitted.",
   gPriv3:"Lock the device with a PIN or passcode, save backups with a password and delete assessments once you no longer need them. Assessments never appear on seating plans, in full screen or in the cover pack.",
   gNoSubject:"Pick a subject above or create one. Subjects from your timetable appear here automatically.",
   gWeight:"Weighting", gWeightSub:"written {a} % · oral & other {b} %",
@@ -2685,6 +2685,7 @@ Object.assign(I18N.de, {
   wn21b:"Jede Strichliste hat ihre Farbe – heute Vermerktes erscheint als farbiger Punkt am Platz.",
   wn21c:"Unter „Über die App“: FairSeat weiterempfehlen oder Rückmeldung per Mail schicken.",
   wn21cApple:"Unter „Über die App“: FairSeat weiterempfehlen, bewerten oder Rückmeldung per Mail schicken.",
+  wn21d:"Datenschutz-Hinweis präzisiert: Ob du echte Schülerdaten eintragen darfst, regeln Bundesland und Schule – auf privaten wie auf dienstlichen Geräten. Die Verantwortung dafür liegt bei dir. Details unter „Über die App“ → Datenschutz.",
   likeTitle:"Gefällt dir FairSeat?", likeText:"FairSeat wird von einer Lehrkraft für Lehrkräfte entwickelt. Eine Empfehlung im Kollegium hilft sehr – Ideen und Fehler gern per Mail.",
   likeTextApple:"FairSeat wird von einer Lehrkraft für Lehrkräfte entwickelt. Eine Empfehlung im Kollegium oder eine Bewertung im App Store hilft sehr – Ideen und Fehler gern per Mail.",
   recBtn:"FairSeat weiterempfehlen", rateBtn:"FairSeat bewerten", fbBtn:"Rückmeldung per Mail",
@@ -2722,6 +2723,7 @@ Object.assign(I18N.en, {
   wn21b:"Every tally list has its own colour – today's notes appear as a coloured dot on the seat.",
   wn21c:"Under “About the app”: recommend FairSeat or send feedback by email.",
   wn21cApple:"Under “About the app”: recommend FairSeat, rate it or send feedback by email.",
+  wn21d:"Privacy note clarified: whether you may enter real pupils' data depends on the rules of your region and school – on private and school-issued devices alike. You are responsible for this. Details under “About the app” → Privacy.",
   likeTitle:"Enjoying FairSeat?", likeText:"FairSeat is made by a teacher for teachers. A recommendation to colleagues helps a lot – ideas and bug reports are welcome by email.",
   likeTextApple:"FairSeat is made by a teacher for teachers. A recommendation to colleagues or a rating in the App Store helps a lot – ideas and bug reports are welcome by email.",
   recBtn:"Recommend FairSeat", rateBtn:"Rate FairSeat", fbBtn:"Send feedback by email",
@@ -16273,7 +16275,7 @@ document.addEventListener("pause", lockPause, false);
 document.addEventListener("resume", lockResume, false);
 document.addEventListener("visibilitychange", () => { if(document.hidden) lockPause(); else lockResume(); });
 
-/* Einmal beim ersten Start: Hinweis auf die Genehmigung der Schulleitung */
+/* Einmal beim ersten Start: Hinweis, die Nutzung vorher mit der Schule zu klären */
 function showSchoolPrivacy(){
   const sheet = sheetBase(t("privSchoolTitle"));
   ["privSchool1", "privSchool2", "privSchool3"].forEach(k => {
@@ -16297,7 +16299,7 @@ if(!DB.onboarded) setTimeout(showWelcome, 250);
 /* „Neu in dieser Version“: einmal nach einem Update, nicht bei der Erstinstallation.
    Wer 2.0 schon genutzt hat, kennt den Schlüssel noch nicht – erkennbar an vorhandenen Klassen. */
 const WN_KEY = "fairseat.seenVer";
-const WHATS_NEW = { "2.1.0": ["wn21a", "wn21b", "wn21c"] };
+const WHATS_NEW = { "2.1.0": ["wn21a", "wn21b", "wn21c", "wn21d"] };
 function showWhatsNew(){
   const keys = WHATS_NEW[APP_VERSION]; if(!keys) return;
   const sheet = sheetBase(t("wnTitle").replace("{v}", APP_VERSION));

@@ -5201,7 +5201,7 @@ test('Neu in dieser Version: nach Update einmal, nicht bei Erstinstallation', as
   app.w.localStorage.removeItem('fairseat.seenVer');           // so sieht ein Gerät aus, das 2.0 genutzt hat
   const app2 = await app.neustart();
   await pause(900);
-  erwarte(!!app2.$('#wn-list') && app2.$$('#wn-list li').length === 3 && /Neu in FairSeat 2\.1\.0/.test(app2.$('#sheet').textContent), 'Neuigkeiten nach dem Update fehlen');
+  erwarte(!!app2.$('#wn-list') && app2.$$('#wn-list li').length === 4 && /Neu in FairSeat 2\.1\.0/.test(app2.$('#sheet').textContent), 'Neuigkeiten nach dem Update fehlen');
   app2.klick('#wn-ok');
   erwarte(app2.w.localStorage.getItem('fairseat.seenVer') === '2.1.0', 'Gesehen nicht gemerkt');
   const app3 = await app2.neustart();
